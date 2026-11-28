@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="painel">
+    <h2>Editar Produto</h2>
+    <form action="{{ url_for('rotas.editar', id=produto.id) }}" method="POST" enctype="multipart/form-data">
+        <p><strong>Imagem atual:</strong></p>
+        <img src="{{ url_for('static', filename='uploads/' + produto.imagem) }}" alt="{{ produto.nome }}" width="100">
+        <p><input type="text" name="nome" value="{{ produto.nome }}" minlength="3" required></p>
+        <p><input type="number" name="preco" value="{{ produto.preco }}" step="0.01" min="0.01" required></p>
+        <p>
+            <select name="categoria_id" required>
+                {% for categoria in categorias %}
+                    <option value="{{ categoria.id }}" {% if categoria.id == produto.categoria_id %}selected{% endif %}>{{ categoria.nome }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p><label>Escolher outra foto (opcional): <input type="file" name="foto" accept=".png,.jpg,.jpeg,image/png,image/jpeg"></label></p>
+        <button type="submit">Salvar alterações</button>
+        <a class="botao" href="{{ url_for('rotas.index') }}">Voltar</a>
+    </form>
+</section>
+{% endblock %}
